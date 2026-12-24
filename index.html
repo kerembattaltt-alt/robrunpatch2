@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Robrun Patch • Kış Sürümü — Crosshair, Renk, FPS & Potato</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon">❄</span>
+        <span class="brand-text">ROBRUN <strong>PATCH</strong></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#onizleme">Uygulama Önizleme</a>
+        <a href="#ozellikler">Özellikler</a>
+        <a href="#paketler">Paket (₺100)</a>
+        <a href="#sss">SSS</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://discord.gg/97CGKPVahX" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">₺100 Satın Al (Discord)</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Announcements Strip -->
+  <div class="announcement-bar" id="announcementBar">
+    <div class="container ann-inner" id="announcementList">
+      <span class="ann-badge">📢 DUYURU</span>
+      <span class="ann-text">Yükleniyor...</span>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-copy-centered">
+      <div class="pill-badge">❄ Kış Sürümü • 0ms Gecikme • Ban Riski Yok</div>
+      <h1>Robrun’da <span class="gradient-text">Net Görüş</span>, Canlı Renkler ve Maksimum Akıcılık.</h1>
+      <p class="hero-sub">
+        Oyun dosyalarına hiç dokunmadan çalışan ekran ortası özel crosshair, donanım seviyesi canlı renk motoru,
+        RAM temizliği, NVIDIA Potato ve 4:3 Stretched çözünürlük aracı tek pencerede.
+      </p>
+      <div class="hero-cta">
+        <a href="https://discord.gg/97CGKPVahX" target="_blank" rel="noopener noreferrer" class="btn btn-primary">⬇ Hemen Al — <del class="cta-old">₺150</del> ₺100 Sınırsız</a>
+        <a href="#onizleme" class="btn btn-ghost">Uygulamayı Canlı Dene</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>0 ms</strong><span>Giriş Gecikmesi</span></div>
+        <div class="stat"><strong>23+</strong><span>Hazır & Özel Crosshair</span></div>
+        <div class="stat"><strong>5 Modül</strong><span>Tek Uygulamada</span></div>
+      </div>
+    </div>
+
+    <!-- Full 1:1 App Replica Window -->
+    <div class="container" id="onizleme">
+      <div class="app-replica">
+        <!-- Left Sidebar -->
+        <aside class="app-sidebar">
+          <div class="app-logo">❄ ROBRUN <span>WINTER EDITION</span></div>
+          <button class="app-nav-btn active" data-tab="crosshair">1  Crosshair</button>
+          <button class="app-nav-btn" data-tab="colors">2  Renkler</button>
+          <button class="app-nav-btn" data-tab="fps">3  FPS Boost</button>
+          <button class="app-nav-btn" data-tab="potato">4  Potato</button>
+          <button class="app-nav-btn" data-tab="res">5  Çözünürlük</button>
+
+          <div class="app-sidebar-footer">
+            <div class="app-active-count">● Aktif: 1</div>
+            <div class="app-hotkeys">F2 / F8: Cross • F9: Renk</div>
+            <div class="app-util-row">
+              <span class="util-btn">🔊</span>
+              <span class="util-btn">Tepsi</span>
+              <span class="util-btn danger">Kapat</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main App Body -->
+        <main class="app-body">
+          <!-- TAB 1: CROSSHAIR -->
+          <div class="app-tab-panel active" id="tab-crosshair">
+            <div class="app-top-strip">
+              <label class="app-check"><input type="checkbox" checked id="repCrossEnabled" /> Crosshair Aktif (Ekran Ortası) [F2 / F8]</label>
+              <label class="app-check"><input type="checkbox" checked id="repCrossOutline" /> Dış Siyah Kontur</label>
+              <span class="app-mini-btn accent">+ Özel Görsel Yükle (PNG/JPG/GIF)</span>
+            </div>
+            <div class="app-two-col">
+              <div class="app-card">
+                <div class="app-search-bar">Crosshair ara veya görsel sürükleyip bırak...</div>
+                <div class="app-cat-row">
+                  <span class="cat-pill active">Tümü</span>
+                  <span class="cat-pill">Artılar</span>
+                  <span class="cat-pill">Noktalar</span>
+                  <span class="cat-pill">Çemberler</span>
+                  <span class="cat-pill">X / Elmas</span>
+                  <span class="cat-pill">Özel</span>
+                </div>
+                <div class="app-tile-grid" id="repTileGrid">
+                  <button class="tile-item" data-style="none"><span>⊘</span><small>Yok</small></button>
+                  <button class="tile-item active" data-style="whitered"><span class="t-cross whitered">+</span><small>Beyaz-Kırmızı +</small></button>
+                  <button class="tile-item" data-style="valorant"><span class="t-cross cyan">+</span><small>Valorant Pro</small></button>
+                  <button class="tile-item" data-style="cyan"><span class="t-cross cyan-lg">+</span><small>Camgöbeği +</small></button>
+                  <button class="tile-item" data-style="green"><span class="t-cross green">+</span><small>Yeşil Piksel +</small></button>
+                  <button class="tile-item" data-style="dot"><span class="t-cross">•</span><small>Nokta</small></button>
+                  <button class="tile-item" data-style="apex"><span class="t-cross">( • )</span><small>Parantez ( • )</small></button>
+                  <button class="tile-item" data-style="diamond"><span class="t-cross">◆</span><small>Elmas</small></button>
+                </div>
+              </div>
+              <div class="app-card">
+                <div class="app-preview-box">
+                  <div class="crosshair-preview" id="crossPreview">
+                    <span class="ch-line ch-top"></span>
+                    <span class="ch-line ch-bottom"></span>
+                    <span class="ch-line ch-left"></span>
+                    <span class="ch-line ch-right"></span>
+                    <span class="ch-dot"></span>
+                  </div>
+                </div>
+                <div class="app-color-row">
+                  <span>Renk Seç:</span>
+                  <div class="swatches">
+                    <button class="swatch active" style="background:#00ff80" data-color="#00ff80"></button>
+                    <button class="swatch" style="background:#67e8f9" data-color="#67e8f9"></button>
+                    <button class="swatch" style="background:#ff3746" data-color="#ff3746"></button>
+                    <button class="swatch" style="background:#ffe100" data-color="#ffe100"></button>
+                    <button class="swatch" style="background:#ffffff" data-color="#ffffff"></button>
+                  </div>
+                </div>
+                <div class="app-slider-row">
+                  <label>Boyut (Küçült / Büyüt) <strong id="sizeVal">14 px</strong></label>
+                  <input type="range" id="demoSize" min="4" max="30" value="14" />
+                </div>
+                <div class="app-slider-row">
+                  <label>Çizgi Kalınlığı <strong id="thickVal">2 px</strong></label>
+                  <input type="range" id="demoThick" min="1" max="6" value="2" />
+                </div>
+                <div class="app-slider-row">
+                  <label>Orta Boşluk (Gap) <strong id="gapVal">4 px</strong></label>
+                  <input type="range" id="demoGap" min="0" max="14" value="4" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: RENKLER -->
+          <div class="app-tab-panel" id="tab-colors">
+            <div class="app-top-strip">
+              <span class="app-check">✓ Canlı Renk & Kontrast Motoru Aktif [Kısayol: F9]</span>
+              <span class="muted">DWM Donanım Matrisi + Gamma S-Eğrisi (0ms)</span>
+            </div>
+            <div class="app-card" style="margin-bottom:12px;">
+              <div class="app-card-title">TEK TIKLA GÖRÜNÜM (Crosshair Patch Profilleri)</div>
+              <div class="app-preset-row">
+                <button class="preset-btn" data-sat="100" data-con="100" data-bri="0">Natural</button>
+                <button class="preset-btn active" data-sat="155" data-con="108" data-bri="1">Fresh (Video)</button>
+                <button class="preset-btn" data-sat="165" data-con="118" data-bri="1">Grafik Artır (HD)</button>
+                <button class="preset-btn" data-sat="190" data-con="112" data-bri="0">Ultra (Canlı)</button>
+                <button class="preset-btn" data-sat="175" data-con="114" data-bri="2">Blaze (Sıcak)</button>
+                <button class="preset-btn" data-sat="148" data-con="116" data-bri="8">Night Hunter</button>
+              </div>
+            </div>
+            <div class="app-two-col">
+              <div class="app-card">
+                <div class="app-slider-row">
+                  <label>Doygunluk (Saturation) <strong id="satVal">155%</strong></label>
+                  <input type="range" id="demoSat" min="50" max="220" value="155" />
+                </div>
+                <div class="app-slider-row">
+                  <label>Kontrast (Contrast) <strong id="conVal">108%</strong></label>
+                  <input type="range" id="demoCon" min="80" max="150" value="108" />
+                </div>
+                <div class="app-slider-row">
+                  <label>Parlaklık (Brightness) <strong id="briVal">+1%</strong></label>
+                  <input type="range" id="demoBri" min="-20" max="25" value="1" />
+                </div>
+              </div>
+              <div class="app-card">
+                <div class="color-stage" id="colorStage">
+                  <div class="color-stage-overlay">Canlı Renk Önizlemesi</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: FPS BOOST -->
+          <div class="app-tab-panel" id="tab-fps">
+            <div class="app-card fps-hero-card">
+              <div>
+                <div class="fps-badge">⚡ BOOST FPS</div>
+                <h3>Tek Tıkla Daha Fazla FPS</h3>
+                <p>Windows güç planı, Oyun Modu, Game DVR, arka plan uygulamaları, 1:1 ham fare ve oyun işlem önceliğini güvenli şekilde optimize eder.</p>
+                <div class="fps-btn-row">
+                  <button class="app-action-btn primary" id="demoBoostBtn">⚡ FPS BOOST'U AÇ</button>
+                  <button class="app-action-btn" id="demoRevertBtn">Varsayılana Geri Al</button>
+                  <button class="app-action-btn" id="demoRamBtn">🧹 RAM Temizle</button>
+                </div>
+              </div>
+              <div class="fps-gauge" id="demoGauge">
+                <strong id="gaugePct">83%</strong>
+                <span>OPTİMİZASYON</span>
+                <small id="gaugeSub">5 / 6 ayar aktif</small>
+              </div>
+            </div>
+            <div class="app-card">
+              <div class="app-card-title">OPTİMİZASYON AYARLARI</div>
+              <div class="fps-items-grid">
+                <div class="fps-item on">✓ Yüksek Performans Güç Planı</div>
+                <div class="fps-item on">✓ Windows Oyun Modu (Game Mode)</div>
+                <div class="fps-item on">✓ Xbox Game Bar DVR Kapalı</div>
+                <div class="fps-item on">✓ Arka Plan Uygulamaları Kapalı</div>
+                <div class="fps-item on">✓ 1:1 Ham Fare (İvme Kapalı)</div>
+                <div class="fps-item on">✓ Masaüstü Şeffaflığı Kapalı</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: POTATO -->
+          <div class="app-tab-panel" id="tab-potato">
+            <div class="app-top-strip amber">
+              <span>⚠ NVIDIA Sürücü Hazır: Seçtiğin Potato ayarı oyunu kapatıp tekrar açtığında yolları/dokuları 1-piksel/dümdüz yapar!</span>
+            </div>
+            <div class="app-card">
+              <div class="app-card-title">Potato Graphics (NVIDIA LOD Bias • 1-Piksel Dokular)</div>
+              <div class="app-preset-row">
+                <button class="potato-btn" data-lvl="0">Normal (Kapalı)</button>
+                <button class="potato-btn" data-lvl="1">Hafif (LOD +2)</button>
+                <button class="potato-btn active" data-lvl="2">Potato (LOD +6)</button>
+                <button class="potato-btn" data-lvl="3">Ultra Potato (1-Px)</button>
+              </div>
+              <div class="potato-stage" id="potatoStage">
+                <span id="potatoStageLabel">POTATO MODU (LOD +6.0 • Düz/Bulanık Dokular)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 5: ÇÖZÜNÜRLÜK -->
+          <div class="app-tab-panel" id="tab-res">
+            <div class="app-top-strip mint">
+              <span id="repResLabel">Aktif Ekran: 1920×1080 @ 144Hz</span>
+              <button class="app-mini-btn accent" onclick="setDemoRes('1920×1080 @ 144Hz')">Orijinal Çözünürlüğe Dön</button>
+            </div>
+            <div class="res-cols">
+              <div class="app-card">
+                <div class="app-card-title">16:9 GENİŞ EKRAN</div>
+                <button class="res-btn" onclick="setDemoRes('1920×1080 @ 144Hz')">1920 × 1080 (Full HD)</button>
+                <button class="res-btn" onclick="setDemoRes('1600×900 @ 144Hz')">1600 × 900 (Akıcı)</button>
+                <button class="res-btn" onclick="setDemoRes('1280×720 @ 144Hz')">1280 × 720 (+30 FPS)</button>
+              </div>
+              <div class="app-card">
+                <div class="app-card-title">4:3 STRETCHED (FPS)</div>
+                <button class="res-btn" onclick="setDemoRes('1440×1080 @ 144Hz')">1440 × 1080 (4:3 HD)</button>
+                <button class="res-btn" onclick="setDemoRes('1280×960 @ 144Hz')">1280 × 960 (4:3 Pro)</button>
+                <button class="res-btn" onclick="setDemoRes('1024×768 @ 144Hz')">1024 × 768 (4:3 Hızlı)</button>
+              </div>
+              <div class="app-card">
+                <div class="app-card-title">16:10 & 5:4 ORANLAR</div>
+                <button class="res-btn" onclick="setDemoRes('1680×1050 @ 144Hz')">1680 × 1050 (16:10 HD)</button>
+                <button class="res-btn" onclick="setDemoRes('1440×900 @ 144Hz')">1440 × 900 (16:10)</button>
+                <button class="res-btn" onclick="setDemoRes('1280×1024 @ 144Hz')">1280 × 1024 (5:4)</button>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="ozellikler">
+    <div class="container">
+      <div class="section-head">
+        <span class="pill-badge">Neden Robrun Patch?</span>
+        <h2>Oyunu Değiştirmeden Maksimum Kontrol</h2>
+        <p>Her modül sistem kaynaklarını yormadan, donanım seviyesinde çalışacak şekilde tasarlandı.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="f-icon c-cyan">⌖</div>
+          <h3>23+ Hazır & Özel Crosshair</h3>
+          <p>Beyaz-Kırmızı +, Valorant Pro, Nokta, Parantez ve dahası. İstediğin PNG/JPG/GIF görselini sürükle-bırak ile ekle.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon c-blue">◈</div>
+          <h3>0ms Canlı Renk Motoru</h3>
+          <p>Windows DWM renk matrisi ve 16-bit Gamma S-Eğrisi ile soluk görüntüleri patlatmadan canlı ve keskin hale getir.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon c-gold">⚡</div>
+          <h3>FPS Boost & RAM Temizliği</h3>
+          <p>1ms zamanlayıcı hassasiyeti, Oyun Modu, Game DVR kapatma, Yüksek GPU önceliği ve tek tıkla arka plan RAM temizliği.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon c-amber">🥔</div>
+          <h3>NVIDIA Potato (LOD Bias)</h3>
+          <p>Resmi NVAPI sürücü arayüzü ile dokuları yumuşat veya ultra düz moda al. Tek tıkla orijinale döndür.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon c-mint">⛶</div>
+          <h3>4:3 Stretched & Çözünürlük</h3>
+          <p>144Hz yenileme hızını koruyarak 1440×1080, 1280×960, 1600×900 veya özel çözünürlüğe geç. Kapanınca otomatik döner.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon c-pink">❄</div>
+          <h3>Kış Teması & Ses Efektleri</h3>
+          <p>Yağan kar animasyonlu arayüz, kristal tıklama sesleri ve tepsiye küçültüldüğünde 0% CPU kullanımı.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Single Pricing Package: 150 TL Sınırsız -->
+  <section class="pricing" id="paketler">
+    <div class="container">
+      <div class="section-head">
+        <span class="pill-badge">Tek Paket • Tam Erişim</span>
+        <h2>Robrun Patch Sınırsız Erişim</h2>
+        <p>Kafa karıştıran paketler yok. Tek ödeme ile tüm özellikler ömür boyu senin.</p>
+      </div>
+
+      <div class="single-price-wrap">
+        <div class="price-card featured">
+          <div class="popular-tag">%33 KIŞ İNDİRİMİ • ÖMÜR BOYU</div>
+          <div class="p-tier">Robrun Patch • Tam Paket</div>
+          <div class="p-price"><del class="old-price">₺150</del> ₺100 <span>/ Sınırsız (Tek Seferlik)</span></div>
+          <p class="p-desc">Uygulamadaki tüm modüller, tüm crosshair stilleri ve gelecek güncellemeler dahil.</p>
+          <ul class="two-col-list">
+            <li>✓ 23+ Hazır Crosshair & Özel PNG/JPG/GIF</li>
+            <li>✓ 0ms Canlı Renk & Gamma S-Eğrisi Motoru</li>
+            <li>✓ Tek-Tık HD, Fresh, Ultra, Blaze Profilleri</li>
+            <li>✓ FPS Boost + 1ms Timer + RAM Temizliği</li>
+            <li>✓ NVIDIA Potato (LOD +2 / +6 / 1-Piksel)</li>
+            <li>✓ 4:3 Stretched / 16:9 / Özel Çözünürlük</li>
+            <li>✓ Kış Teması, Ses Efektleri & Sınırsız Güncelleme</li>
+            <li>✓ F2 / F8 / F9 Oyun İçi Hızlı Kısayollar</li>
+          </ul>
+          <button class="btn btn-primary full" onclick="handleBuyClick()">Hemen Satın Al — ₺100 Sınırsız</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq" id="sss">
+    <div class="container faq-wrap">
+      <div class="section-head">
+        <span class="pill-badge">S.S.S.</span>
+        <h2>Merak Edilenler</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q">Oyun dosyalarına dokunuyor mu? Ban riski var mı? <span>+</span></button>
+          <div class="faq-a">Hayır. Crosshair yalnızca Windows masaüstünün ortasında şeffaf bir katman olarak çizilir, renkler ise Windows DWM üzerinden uygulanır.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">FPS düşüşü veya input lag (ms) yapar mı? <span>+</span></button>
+          <div class="faq-a">Hayır. Crosshair yalnızca ayar değiştirdiğinde çizilir ve oyun sırasında %0 CPU kullanır. FPS Boost modülü 1ms zamanlayıcı ve RAM temizliği ile akıcılığı artırır.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Uygulamayı kapatınca ayarlarım eski haline döner mi? <span>+</span></button>
+          <div class="faq-a">Evet. Uygulamayı kapattığın anda ekrandaki crosshair kalkar, renk matrisi sıfırlanır ve çözünürlük orijinal haline döner.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>❄ <strong>Robrun Patch</strong> • Kış Sürümü</span>
+      <span class="muted">
+        Windows 10 / 11 (x64) • 0ms Overlay •
+        <a href="#" onclick="openAdminModal(); return false;" style="color:var(--muted); text-decoration:none;">🔒 Admin</a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- Admin Announcement Modal -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('adminModal')">✕</button>
+      <div class="pill-badge">🛡 Admin Duyuru Paneli</div>
+      <div id="adminLoginBox">
+        <form onsubmit="submitAdminLogin(event)">
+          <div class="form-group">
+            <label>Admin Şifresi</label>
+            <input type="password" id="adminPassInput" placeholder="••••••" required />
+          </div>
+          <div class="form-error" id="adminError"></div>
+          <button type="submit" class="btn btn-primary full">Giriş Yap</button>
+        </form>
+      </div>
+      <div id="adminManageBox" style="display:none; text-align:left;">
+        <form onsubmit="submitAnnouncement(event)">
+          <div class="form-group">
+            <label>Duyuru Başlığı</label>
+            <input type="text" id="annTitle" placeholder="ör. Kış İndirimi Başladı!" required />
+          </div>
+          <div class="form-group">
+            <label>Duyuru Mesajı</label>
+            <textarea id="annBody" rows="3" placeholder="Duyuru detayını yaz..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary full btn-sm">Duyuru Yayınla</button>
+        </form>
+        <div class="admin-ann-list" id="adminAnnList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Purchase Modal -->
+  <div class="modal-backdrop" id="buyModal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('buyModal')">✕</button>
+      <div class="pill-badge">❄ Robrun Patch Sınırsız</div>
+      <h3><del class="old-price">₺150</del> ₺100 • Ömür Boyu Lisans</h3>
+      <p class="modal-info" id="buyModalInfo">
+        Tüm özellikler (Crosshair, Canlı Renk, FPS Boost, NVIDIA Potato ve 4:3 Çözünürlük) dahildir.
+      </p>
+      <button class="btn btn-primary full" onclick="closeModal('buyModal')">Tamam</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
